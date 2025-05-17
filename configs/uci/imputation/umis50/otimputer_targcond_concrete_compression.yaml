@@ -1,0 +1,40 @@
+seed_everything: 20220118
+experiment_subdir_base: logs/uci_concrete_compression/imputation/umis50/otimputer_targcond
+data:
+  setup_seed: 20220118
+  batch_size: 128
+  dataset:
+    class_path: imp_cfm.data.UCIDataset
+    init_args:
+      dataset: concrete_compression
+      return_targets: True
+      root: ./data
+  missingness:
+    class_path: imp_cfm.data.UniformMissingnessDataset
+    init_args: 
+      total_miss: 0.5
+  filter_fully_missing_train: True
+  filter_fully_missing_val: True
+  filter_fully_missing_test: True
+  use_train_and_test_for_train: True
+
+imputer: otimputer
+cond_on_target: True
+num_imputations: 5
+
+geomloss_batch_size: 1000
+geomloss_backend: online
+metrics: [sinkhorn_per_imputation, 
+          energymmd_per_imputation, 
+          gaussianmmd_per_imputation,
+          laplacianmmd_per_imputation,
+          wasserstein1_1d_per_imputation,
+          bures_correlations_per_imputation,
+          wasserstein2_multivariate_per_imputation,
+          crps,
+          rmse_per_imputation,
+          mae_per_imputation,
+          classifier_aucroc_per_imputation,
+          regression_param_percentbias_avgwidth_coveragerate,
+          regression_prediction_crps,
+         ]

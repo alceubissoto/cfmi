@@ -1,0 +1,35 @@
+seed_everything: 20220118
+experiment_subdir_base: logs/physionet/imputation/umis90/train_epochs/25/icfm_wd3e-1/fold1
+data:
+  setup_seed: 20220118
+  batch_size: 16
+  dataset:
+    class_path: imp_cfm.data.PhysioNetDataset
+    init_args:
+      root: ./data
+      split_seed: 1
+      test_fold: 1
+  missingness:
+    class_path: imp_cfm.data.UniformMissingnessOnIncompleteDataset
+    init_args: 
+      true_miss_idx: 1
+      miss_fraction: 0.9
+  filter_fully_missing_train: False
+  filter_fully_missing_val: False
+  filter_fully_missing_test: False
+
+imputer: cfm_euler
+num_imputations: 100
+missing_data_tensor_idx: 2
+truemissing_data_tensor_idx: 1
+
+cfm_model_path: logs/physionet/train_epochs/25/icfm_wd3e-1/fold1/seed_m{}_d{}/lightning_logs/version_{}/checkpoints/last.ckpt
+cfm_load_best: False
+
+# geomloss_batch_size: 1000
+# geomloss_backend: online
+metrics: [ crps,
+           normalised_crps,
+           rmse,
+           mae,
+         ]

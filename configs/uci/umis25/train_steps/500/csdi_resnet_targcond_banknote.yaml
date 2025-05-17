@@ -1,0 +1,125 @@
+seed_everything: 20220118
+experiment_subdir_base: logs/uci_banknote/umis25/train_steps/500/csdi_resnet_targcond
+add_checkpoint_callback: True
+data:
+  setup_seed: 20220118
+  batch_size: 64
+  dataset:
+    class_path: imp_cfm.data.UCIDataset
+    init_args:
+      dataset: banknote
+      return_targets: True
+      root: ./data
+  missingness:
+    class_path: imp_cfm.data.UniformMissingnessDataset
+    init_args: 
+      total_miss: 0.25
+  filter_fully_missing_train: True
+  filter_fully_missing_val: True
+  filter_fully_missing_test: True
+  use_train_and_test_for_train: True
+model:
+  class_path: imp_cfm.models.CSDI
+  init_args:
+    cond_on_target: True
+
+    diffusion_schedule: quad
+    diffusion_num_steps: 50
+    diffusion_beta_start: 0.0001
+    diffusion_beta_end: 0.5
+
+    mask_generator:
+      class_path: imp_cfm.utils.mask_generator.UniformRandomMaskGenerator
+      init_args:
+        target_probability: null
+
+    dim: 4
+    diffusion_net:
+      class_path: imp_cfm.models.neural_nets.VelocityNet
+      init_args:
+        cond_on_target: True
+
+        net:
+          class_path: imp_cfm.models.neural_nets.ResidualFCNetwork
+          init_args:
+            input_dim: 17
+            output_dim: 4
+            num_residual_blocks: 4
+            residual_block_dim: 256
+            dropout_probability: 0.0
+            use_batch_norm: False
+            use_layer_norm: True
+            activation: relu
+        time_embedding_net: 
+          class_path: imp_cfm.models.neural_nets.TimeEmbeddingNet
+          init_args:
+            embedding_dim: 128
+            projection_dim: 4
+            frequency_multiplier: null
+
+    opt_lr: 1e-3
+    opt_weight_decay: 1e-5
+    opt_use_lr_scheduler: True
+    opt_use_amsgrad: False
+trainer:
+  # logger: true
+  # checkpoint_callback: null
+  # enable_checkpointing: true
+  # callbacks: null
+  # default_root_dir: null
+  gradient_clip_val: 2
+  gradient_clip_algorithm: norm
+  # process_position: 0
+  # num_nodes: 1
+  # num_processes: 1
+  # devices: null
+  # gpus: null
+  # auto_select_gpus: false
+  # tpu_cores: null
+  # ipus: null
+  # log_gpu_memory: null
+  # progress_bar_refresh_rate: null
+  # enable_progress_bar: true
+  # overfit_batches: 0.0
+  # track_grad_norm: -1
+  # check_val_every_n_epoch: 1
+  # fast_dev_run: false
+  # accumulate_grad_batches: null
+  # max_epochs: 1000
+  # min_epochs: null
+  max_steps: 500
+  # min_steps: null
+  # max_time: null
+  # limit_train_batches: 1.0
+  # limit_val_batches: 1.0
+  # limit_test_batches: 1.0
+  # limit_predict_batches: 1.0
+  # val_check_interval: 1.0
+  # flush_logs_every_n_steps: null
+  log_every_n_steps: 1
+  # accelerator: null
+  # strategy: null
+  # sync_batchnorm: false
+  # precision: 32
+  # enable_model_summary: true
+  # weights_summary: top
+  # weights_save_path: null
+  # num_sanity_val_steps: 2
+  # resume_from_checkpoint: null
+  # profiler: null
+  # benchmark: false
+  # deterministic: false
+  # reload_dataloaders_every_n_epochs: 0
+  # reload_dataloaders_every_epoch: false
+  # auto_lr_find: false
+  # replace_sampler_ddp: true
+  # detect_anomaly: false
+  # auto_scale_batch_size: false
+  # prepare_data_per_node: null
+  # plugins: null
+  # amp_backend: native
+  # amp_level: null
+  # move_metrics_to_cpu: false
+  # multiple_trainloader_mode: max_size_cycle
+  # stochastic_weight_avg: false
+  # terminate_on_nan: null
