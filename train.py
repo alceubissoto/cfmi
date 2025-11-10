@@ -5,7 +5,7 @@ from lightning_fabric.utilities.seed import seed_everything, reset_seed
 # from imp_cfm.utils.arg_utils import construct_experiment_subdir
 from train_argparser import build_argparser, construct_experiment_subdir
 
-def run(hparams):
+def run(hparams, parser):
     # Set random seed
     # NOTE: this must be done before any class initialisation,
     # hence also before the call to parser.instantiate_classes()
@@ -54,4 +54,4 @@ if __name__ == '__main__':
     # Parse arguments
     hparams = parser.parse_args()
 
-    run(hparams)
+    run(hparams, parser)
