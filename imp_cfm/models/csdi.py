@@ -22,14 +22,14 @@ class CSDI(pl.LightningModule):
                  diffusion_beta_end: float,
                  opt_lr: float,
                  opt_weight_decay: float,
-                 *args: pl.Any,
+                 *args: Any,
                  cond_on_target: bool = False,
                  opt_use_amsgrad: bool = False,
                  opt_use_lr_scheduler: bool = False,
                  opt_max_scheduler_steps: int = -1,
                  lr_scheduler: str = None,
                  hist_pattern_mask_data_idx: int = None,
-                 **kwargs: pl.Any):
+                 **kwargs: Any):
         super().__init__(*args, **kwargs)
         self.save_hyperparameters()
 

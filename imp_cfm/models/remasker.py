@@ -100,7 +100,7 @@ class Remasker(pl.LightningModule):
                  norm_layer=nn.LayerNorm,
                  norm_field_loss=False,
                  encode_func='linear',
-                 *args: pl.Any,
+                 *args: Any,
                  opt_use_amsgrad: bool = False,
                  opt_use_lr_scheduler: bool = False,
                  opt_max_scheduler_steps: int = -1,
